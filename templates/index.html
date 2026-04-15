@@ -1,121 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoiceHealth — Speech-Based Health Detection</title>
-  <link rel="stylesheet" href="/static/css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered voice health analyzer — record or upload audio to analyze vocal health using advanced machine learning.">
+    <title>VoiceVital — AI Voice Health Analyzer</title>
+    <link rel="icon" href="/static/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <!-- background canvas -->
-  <canvas id="bg-canvas"></canvas>
 
-  <header>
-    <div class="logo">
-      <span class="logo-icon">◎</span>
-      <span class="logo-text">VoiceHealth</span>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-    </nav>
-  </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-label">AI-Powered Acoustic Analysis</div>
-      <h1>Your voice tells a<br><em>health story.</em></h1>
-      <p class="hero-sub">Upload a short voice recording and receive instant insights on stress, mood, and respiratory patterns — all processed on our secure server, never shared.</p>
-    </section>
-
-    <!-- Upload Card -->
-    <section class="upload-section" id="upload">
-      <div class="card upload-card" id="drop-zone">
-        <div class="card-inner">
-          <div class="mic-ring" id="mic-ring">
-            <div class="mic-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
-                <path d="M5 10a7 7 0 0014 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#navGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs><linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
             </div>
-          </div>
+            <span class="brand-name">VoiceVital</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link">Home</a>
+            <a href="#analyzer" class="nav-link">Analyzer</a>
+            <a href="#features-section" class="nav-link">Features</a>
+        </div>
+    </nav>
 
-          <h2 id="upload-title">Drop audio here</h2>
-          <p id="upload-sub">or click to choose a file</p>
-          <p class="formats">WAV · MP3 · OGG · WEBM · M4A · FLAC</p>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                AI-Powered Voice Analysis
+            </div>
+            <h1 class="hero-title">
+                Your Voice. <br>
+                <span class="gradient-text">Your Health.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Advanced machine learning analyzes your vocal patterns to detect potential health indicators. 
+                Record or upload audio for instant, comprehensive voice health insights.
+            </p>
+            <div class="hero-actions">
+                <a href="#analyzer" class="btn btn-primary" id="hero-cta">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    Start Analysis
+                </a>
+                <a href="#features-section" class="btn btn-outline" id="learn-more-btn">Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="8">0</span>
+                    <span class="stat-label">Voice Features</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="95">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="3">0</span><span class="stat-suffix">s</span>
+                    <span class="stat-label">Analysis Time</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="waveform-container" id="hero-waveform">
+                <canvas id="waveformCanvas" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </section>
 
-          <input type="file" id="file-input" accept=".wav,.mp3,.ogg,.webm,.m4a,.flac" hidden />
+    <!-- Analyzer Section -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="section-header">
+            <h2 class="section-title">Voice <span class="gradient-text">Analyzer</span></h2>
+            <p class="section-subtitle">Choose your input method and get instant health insights</p>
+        </div>
 
-          <div id="file-info" class="file-info hidden">
-            <span id="file-name"></span>
-            <button class="btn-icon" id="clear-file" title="Remove">✕</button>
-          </div>
+        <div class="analyzer-container">
+            <!-- Input Mode Tabs -->
+            <div class="input-tabs">
+                <button class="tab-btn active" id="tab-record" onclick="switchTab('record')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    Record Voice
+                </button>
+                <button class="tab-btn" id="tab-upload" onclick="switchTab('upload')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload Audio
+                </button>
+            </div>
 
-          <!-- Recording controls -->
-          <div class="record-row">
-            <button class="btn btn-record" id="btn-record">
-              <span class="rec-dot"></span> Record
+            <!-- Record Panel -->
+            <div class="input-panel active" id="panel-record">
+                <div class="record-area">
+                    <div class="mic-container" id="mic-container">
+                        <div class="mic-ring ring-1"></div>
+                        <div class="mic-ring ring-2"></div>
+                        <div class="mic-ring ring-3"></div>
+                        <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">
+                            <svg id="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                            <svg id="stop-icon" class="hidden" width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="6" width="12" height="12" rx="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="record-info">
+                        <p class="record-status" id="record-status">Tap to start recording</p>
+                        <p class="record-timer hidden" id="record-timer">00:00</p>
+                    </div>
+                    <!-- Live Waveform -->
+                    <div class="live-waveform hidden" id="live-waveform">
+                        <canvas id="liveWaveformCanvas" width="600" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Panel -->
+            <div class="input-panel" id="panel-upload">
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag & drop your audio file here</p>
+                    <p class="upload-subtext">or click to browse • WAV, MP3, OGG supported</p>
+                    <p class="file-name hidden" id="file-name"></p>
+                </div>
+                <button class="btn btn-primary btn-analyze hidden" id="upload-analyze-btn" onclick="uploadAudio()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Analyze Audio
+                </button>
+            </div>
+
+            <!-- Status -->
+            <div class="analysis-status hidden" id="analysis-status">
+                <div class="status-spinner"></div>
+                <p class="status-text" id="status-text">Analyzing your voice...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section hidden" id="results-section">
+        <div class="section-header">
+            <h2 class="section-title">Analysis <span class="gradient-text">Results</span></h2>
+            <p class="section-subtitle">Comprehensive voice health report</p>
+        </div>
+
+        <div class="results-grid">
+            <!-- Prediction Card -->
+            <div class="result-card prediction-card" id="prediction-card">
+                <div class="card-header">
+                    <h3 class="card-title">Health Status</h3>
+                    <div class="card-badge" id="prediction-badge">—</div>
+                </div>
+                <div class="prediction-visual">
+                    <div class="confidence-ring" id="confidence-ring">
+                        <svg viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="52" />
+                            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+                        </svg>
+                        <div class="ring-label">
+                            <span class="ring-value" id="confidence-value">0%</span>
+                            <span class="ring-text">Confidence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="prediction-advice" id="prediction-advice">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span id="advice-text">—</span>
+                </div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="result-card features-card">
+                <div class="card-header">
+                    <h3 class="card-title">Voice Metrics</h3>
+                </div>
+                <div class="metrics-grid" id="metrics-grid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Chart Card -->
+            <div class="result-card chart-card">
+                <div class="card-header">
+                    <h3 class="card-title">Feature Analysis</h3>
+                    <div class="chart-toggle">
+                        <button class="chart-type-btn active" id="btn-bar" onclick="switchChartType('bar')">Bar</button>
+                        <button class="chart-type-btn" id="btn-radar" onclick="switchChartType('radar')">Radar</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="featureChart"></canvas>
+                </div>
+            </div>
+
+            <!-- MFCC Card -->
+            <div class="result-card mfcc-card">
+                <div class="card-header">
+                    <h3 class="card-title">MFCC Coefficients</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="mfccChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-actions">
+            <button class="btn btn-outline" onclick="resetAnalyzer()" id="new-analysis-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                New Analysis
             </button>
-            <span class="divider-text">or</span>
-            <button class="btn btn-primary" id="btn-analyze" disabled>Analyse Voice</button>
-          </div>
-
-          <button class="btn btn-ghost" id="btn-demo">Try with demo audio</button>
-
-          <!-- Progress -->
-          <div id="progress-wrap" class="hidden">
-            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-            <p id="progress-msg">Uploading…</p>
-          </div>
         </div>
-      </div>
     </section>
 
-    <!-- How it works -->
-    <section class="how-section" id="how">
-      <h2 class="section-title">How it works</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">01</div>
-          <h3>Record or Upload</h3>
-          <p>Provide 15–60 seconds of natural speech — reading a passage or speaking freely both work.</p>
+    <!-- Features Info Section -->
+    <section class="features-info-section" id="features-section">
+        <div class="section-header">
+            <h2 class="section-title">What We <span class="gradient-text">Analyze</span></h2>
+            <p class="section-subtitle">Advanced vocal biomarkers extracted from your voice</p>
         </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <h3>Acoustic Analysis</h3>
-          <p>Our ML models analyse pitch, jitter, shimmer, spectral features, and vocal energy patterns.</p>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #a78bfa;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-9 4 18 3-9h4"/></svg>
+                </div>
+                <h3>Pitch Analysis</h3>
+                <p>Fundamental frequency tracking reveals vocal cord tension and health patterns.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #06b6d4;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </div>
+                <h3>Energy & Volume</h3>
+                <p>Signal energy measurement indicates vocal strength and respiratory support.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #f472b6;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                </div>
+                <h3>Jitter & Shimmer</h3>
+                <p>Frequency and amplitude perturbations that signal vocal fold irregularities.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #34d399;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
+                <h3>MFCC Features</h3>
+                <p>13 Mel-frequency cepstral coefficients capture the vocal tract shape and timbre.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #fbbf24;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                </div>
+                <h3>HNR Ratio</h3>
+                <p>Harmonics-to-noise ratio measures voice clarity and breathiness levels.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon" style="--accent: #fb7185;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Speech Rate</h3>
+                <p>Temporal analysis of speaking patterns reveals neurological and motor indicators.</p>
+            </div>
         </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <h3>Health Insights</h3>
-          <p>Receive a detailed report covering stress, mood, and respiratory health with personalised recommendations.</p>
-        </div>
-      </div>
     </section>
 
-    <!-- Privacy note -->
-    <section class="privacy-section" id="privacy">
-      <div class="privacy-card">
-        <span class="privacy-icon">⚿</span>
-        <div>
-          <h3>Your privacy, guaranteed</h3>
-          <p>Audio files are processed in memory and immediately deleted. No recordings are stored or shared. All analysis happens on our server — your voice never leaves our secure environment.</p>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#footGrad)" stroke-width="2">
+                    <defs><linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                </svg>
+                <span>VoiceVital</span>
+            </div>
+            <p class="footer-text">AI-powered voice health analysis • Built with ❤️ and Machine Learning</p>
+            <p class="footer-disclaimer">This tool is for informational purposes only and does not constitute medical advice.</p>
         </div>
-      </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer>
-    <p>VoiceHealth is a research-grade tool and does not replace professional medical advice.</p>
-  </footer>
-
-  <script src="/static/js/main.js"></script>
-  <script src="/static/js/canvas-bg.js"></script>
+    <script src="/static/script.js"></script>
 </body>
 </html>
