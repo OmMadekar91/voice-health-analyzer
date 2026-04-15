@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceHealth — Speech-Based Health Detection</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">◎</span>
+      <span class="logo-text">VoiceHealth</span>
+    </div>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-label">AI-Powered Acoustic Analysis</div>
+      <h1>Your voice tells a<br><em>health story.</em></h1>
+      <p class="hero-sub">Upload a short voice recording and receive instant insights on stress, mood, and respiratory patterns — all processed on our secure server, never shared.</p>
+    </section>
+
+    <!-- Upload Card -->
+    <section class="upload-section" id="upload">
+      <div class="card upload-card" id="drop-zone">
+        <div class="card-inner">
+          <div class="mic-ring" id="mic-ring">
+            <div class="mic-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
+                <path d="M5 10a7 7 0 0014 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 id="upload-title">Drop audio here</h2>
+          <p id="upload-sub">or click to choose a file</p>
+          <p class="formats">WAV · MP3 · OGG · WEBM · M4A · FLAC</p>
+
+          <input type="file" id="file-input" accept=".wav,.mp3,.ogg,.webm,.m4a,.flac" hidden />
+
+          <div id="file-info" class="file-info hidden">
+            <span id="file-name"></span>
+            <button class="btn-icon" id="clear-file" title="Remove">✕</button>
+          </div>
+
+          <!-- Recording controls -->
+          <div class="record-row">
+            <button class="btn btn-record" id="btn-record">
+              <span class="rec-dot"></span> Record
+            </button>
+            <span class="divider-text">or</span>
+            <button class="btn btn-primary" id="btn-analyze" disabled>Analyse Voice</button>
+          </div>
+
+          <button class="btn btn-ghost" id="btn-demo">Try with demo audio</button>
+
+          <!-- Progress -->
+          <div id="progress-wrap" class="hidden">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <p id="progress-msg">Uploading…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-section" id="how">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Record or Upload</h3>
+          <p>Provide 15–60 seconds of natural speech — reading a passage or speaking freely both work.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Acoustic Analysis</h3>
+          <p>Our ML models analyse pitch, jitter, shimmer, spectral features, and vocal energy patterns.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Health Insights</h3>
+          <p>Receive a detailed report covering stress, mood, and respiratory health with personalised recommendations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy note -->
+    <section class="privacy-section" id="privacy">
+      <div class="privacy-card">
+        <span class="privacy-icon">⚿</span>
+        <div>
+          <h3>Your privacy, guaranteed</h3>
+          <p>Audio files are processed in memory and immediately deleted. No recordings are stored or shared. All analysis happens on our server — your voice never leaves our secure environment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>VoiceHealth is a research-grade tool and does not replace professional medical advice.</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/canvas-bg.js"></script>
+</body>
+</html>
